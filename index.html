@@ -348,7 +348,7 @@ function whenTxt(ms){const d=Math.round((ms-Date.now())/DAY);return d<=0?'bugün
 function homeView(){const T=S.texts,dues=T.filter(due),rest=T.filter(t=>!due(t));
   const card=t=>{const p=pct(t),d=due(t);return`<button class="tc" onclick="openText('${t.id}')">${ring(p,d?'var(--peek)':'')}<span class="t"><b>${esc(t.title)}</b><small>${t.pieces.length} ${noun(t)} · ${wc(t)} kelime · ${t.done?(d?'tekrar zamanı':'sonraki tekrar '+whenTxt(t.rv.n)):'devam et'}</small></span>${d?'<span class="due">Tekrar</span>':''}</button>`};
   app.innerHTML=`<div class="wrap">${header(false,'Ezbere',`<button class="ib" onclick="nav('nasil')" aria-label="Nasıl çalışır">?</button><button class="ib" onclick="settings()" aria-label="Ayarlar">⚙</button>`)}
-  <section class="hero"><h1>Gizle, hatırla,<br><span class="x">ezberle.</span></h1><p>Metnini yapıştır. İlk cümleden başlayıp kelimeleri azar azar gizleyelim, sen hatırla. Her yeni cümle öncekilere eklenir; sonunda metnin tamamı aklında olur.</p>
+  <section class="hero"><div data-3d="kitap" style="height:165px;margin:-10px 0 8px"></div><h1>Gizle, hatırla,<br><span class="x">ezberle.</span></h1><p>Metnini yapıştır. İlk cümleden başlayıp kelimeleri azar azar gizleyelim, sen hatırla. Her yeni cümle öncekilere eklenir; sonunda metnin tamamı aklında olur.</p>
   <div class="row"><button class="btn acc" onclick="nav('yeni')">＋ Metnini ekle</button><button class="btn gh" onclick="document.getElementById('ornek').scrollIntoView({behavior:'smooth'})">Örnekle dene</button></div>
   ${T.length?`<div class="streak"><span><b>${streak()}</b>gün seri</span><span><b>${T.filter(t=>t.done).length}</b>ezberlenen</span><span><b>${T.reduce((a,t)=>a+(t.done?wc(t):0),0)}</b>kelime</span></div>`:''}</section>
   ${dues.length?`<h2>Bugün tekrar et</h2><p class="mut" style="margin:-4px 0 10px;font-size:14px">Unutmaya başladığın anda hatırlamak ezberi kalıcı yapar. Birkaç dakika sürer.</p><div class="list">${dues.map(card).join('')}</div>`:''}
@@ -741,5 +741,6 @@ a[href*="shopier.com"].hg1x-bare{display:inline-flex;align-items:center;gap:.35e
 </script>
 <!-- HG1X:end -->
 <script>/* Ziyaret sayacı */(function(){try{var k='ezbere',d=new Date().toISOString().slice(0,10),m='hg1v:'+k;if(localStorage.getItem(m)===d)return;localStorage.setItem(m,d);fetch('https://abacus.jasoncameron.dev/hit/hergun1proje/'+k,{keepalive:true}).catch(function(){})}catch(e){}})();</script>
+<script src="/hergun1proje/3d.js?v=1" defer></script>
 </body>
 </html>
